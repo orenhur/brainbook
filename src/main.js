@@ -14,11 +14,11 @@ const submissionTitle = (submission, index) => submission.title || `Submission $
 const pages = [
   ...(frontCover ? [{ image: frontCover, index: -1 }] : []),
   ...submissions.flatMap((submission, index) =>
-    (submission.pages.length ? submission.pages : [null]).map((image) => ({ image, index }))),
+    submission.pages.map((image) => ({ image, index }))),
 ];
 
 function submissionEvidence(key) {
-  const links = submissions.flatMap((submission, index) => submission.pages.length && submission.goals.includes(key)
+  const links = submissions.flatMap((submission, index) => submission.goals.includes(key)
     ? [`<a href="#brainbook" data-jump="${index}">${escape(submissionTitle(submission, index))}</a>`]
     : []);
   return links.join(' · ') || 'Brainbook evidence pending photo review.';
@@ -50,7 +50,7 @@ document.querySelector('#app').innerHTML = `
   </section>
   <section id="brainbook" class="reader-section">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">The journal</p><h2>Inside the Brainbook</h2><p>Fifteen submissions document my ideas, observations, reflections, and personal development throughout CCA 220.</p></div>
+      <div class="section-head"><p class="eyebrow">The journal</p><h2>Inside the Brainbook</h2><p>These photographed submissions document my ideas, observations, reflections, and personal development throughout CCA 220.</p></div>
       ${overview.length ? `<div class="overview">${overview.map((image) => photo(image, 'loading="lazy"')).join('')}</div>` : ''}
       <div class="reader" tabindex="0" aria-label="Brainbook reader. Use the left and right arrow keys to turn pages.">
         <div class="reader-toolbar">
@@ -70,7 +70,7 @@ document.querySelector('#app').innerHTML = `
   <section id="about" class="container section about">
     <div class="portrait">${headshot ? photo(headshot, 'loading="lazy"') : '<p>Professional headshot pending</p>'}</div>
     <div><p class="eyebrow">About me</p><h2>Oren Hurwitz</h2>
-      <p>I am a Presidential Fellow at Miami University's Farmer School of Business, majoring in Marketing with minors in Entrepreneurship and Behavioral Health while pursuing a Healthcare Sales Certificate.</p>
+      <p>I am a Presidential Fellow at Miami University, majoring in Marketing with minors in Entrepreneurship and Behavioral Health while pursuing a Healthcare Sales Certificate.</p>
       <p>I am passionate about the intersection of business, healthcare, and entrepreneurship. My goal is to pursue a career in healthcare sales while developing innovative health-focused ventures that improve individual and community well-being.</p>
       <p>Through entrepreneurial ventures, scientific research, community leadership, and professional experiences, I have developed strengths in relationship building, creative problem-solving, leadership, and strategic communication. I value curiosity, collaboration, continuous learning, and creating meaningful impact.</p>
     </div>
@@ -91,7 +91,7 @@ document.querySelector('#app').innerHTML = `
   <section id="goals" class="section goals-section"><div class="container">
     <div class="section-head"><p class="eyebrow">CCA 220 AMAE</p><h2>Learning goals</h2><p>Project connections and closing reflection are drafts for Oren’s review.</p></div>
     <div class="goal-grid">${Object.entries(goals).map(([key, title], index) => `
-      <article id="goal-${key}"><h3>${title}</h3><p>${['Generating ideas, experimenting, and developing innovative solutions.', 'Analyzing information, evaluating assumptions, researching, and refining solutions.', 'Working with teams, incorporating different perspectives, and contributing to shared goals.', 'Presenting ideas through writing, speaking, visual design, and interpersonal communication.'][index]}</p>
+      <article id="goal-${key}"><h3>${title}</h3><p>${['Generating ideas, experimenting, and developing innovative solutions.', 'Evaluating sources, analyzing evidence, and communicating findings.', 'Working with teams, incorporating different perspectives, and contributing to shared goals.', 'Presenting ideas through writing, speaking, visual design, and interpersonal communication.'][index]}</p>
       <p>${reflections[key]}</p>
       <div class="goal-evidence">${submissionEvidence(key)}</div></article>`).join('')}</div>
     <div class="closing"><h3>Looking ahead</h3><p>Healthcare sales and health entrepreneurship both call for listening carefully, evaluating what people need, and communicating how a solution can help. Oren’s work in marketing, research, and venture development offers a foundation for pursuing those goals.</p></div>

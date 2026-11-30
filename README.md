@@ -11,7 +11,7 @@ Use Node.js 22.12 or newer. From the repository root, run `npm ci` and `npm run 
 Keep photos in `public/images/` and edit `src/content.js`. Image entries use the shape `{ src: '/images/example.jpg', alt: 'A description of the page' }`. Use high-resolution, correctly oriented exports with accessible descriptions. The reader preserves aspect ratio and uses the full image in the enlargement dialog.
 
 - Add two to four physical Brainbook photographs to `overview`, and set `headshot` to the professional portrait.
-- Fill the fifteen `submissions` entries in order. Each entry has `title`, `summary`, `goals`, and a `pages` array. Use goal keys `creative`, `critical`, `collaboration`, and `communication`. Review each photo before writing its metadata, and include each photographed page in order.
+- Add photographed `submissions` in order. Each entry has `title`, `summary`, `goals`, and a `pages` array. Use goal keys `creative`, `critical`, `collaboration`, and `communication`. Review each photo before writing its metadata, and include each photographed page in order.
 - Add project artifacts through a project’s optional `artifacts` array containing `{ href, label }` objects. Review contribution details and the draft learning-goal examples and closing reflection before submission.
 
 The original green cover and the first five photographed spreads are in `src/brainbook-pages/`. Keep additional submission photographs, physical overview photos, and the professional headshot in `public/images/` and link them in `src/content.js`.

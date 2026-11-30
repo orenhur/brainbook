@@ -25,17 +25,14 @@ const photographedSpreads = [
   ['Taco Assignment and a Little Reminder', 'An annotated taco concept appears above a handmade booklet decorated with a heart, flower, and star.', ['creative', 'communication'], 'Annotated taco sketch and a small illustrated booklet attached with string'],
 ];
 
-export const submissions = Array.from({ length: 15 }, (_, index) => {
-  const spread = photographedSpreads[index];
-  if (!spread) return { title: '', summary: '', goals: [], pages: [] };
-  const [title, summary, goals, alt] = spread;
+export const submissions = photographedSpreads.flatMap(([title, summary, goals, alt], index) => {
   const image = notebookPhoto(`spread-${index + 1}`, alt);
-  return { title, summary, goals, pages: image ? [image] : [] };
+  return image ? [{ title, summary, goals, pages: [image] }] : [];
 });
 
 export const goals = {
   creative: 'Creative Thinking',
-  critical: 'Critical Thinking',
+  critical: 'Academic Research',
   collaboration: 'Collaboration',
   communication: 'Communication',
 };
