@@ -1,5 +1,5 @@
 import './style.css';
-import { overview, headshot, frontCover, submissions, goals, projects, qualifications, reflections } from './content.js';
+import { overview, headshot, frontCover, submissions, goals, projects, qualifications, reflections, brainbookReflection } from './content.js';
 
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -50,7 +50,7 @@ document.querySelector('#app').innerHTML = `
   </section>
   <section id="brainbook" class="reader-section">
     <div class="container">
-      <div class="section-head"><p class="eyebrow">The journal</p><h2>Inside the Brainbook</h2><p>These photographed submissions document my ideas, observations, reflections, and personal development throughout CCA 220.</p></div>
+      <div class="section-head"><p class="eyebrow">The journal</p><h2>Inside the Brainbook</h2><p>These photographed submissions document my ideas, observations, reflections, and personal development throughout CCA 220.</p><a href="#reflection">Read my BrainBook reflection</a></div>
       ${overview.length ? `<div class="overview">${overview.map((image) => photo(image, 'loading="lazy"')).join('')}</div>` : ''}
       <div class="reader" tabindex="0" aria-label="Brainbook reader. Use the left and right arrow keys to turn pages.">
         <div class="reader-toolbar">
@@ -65,6 +65,12 @@ document.querySelector('#app').innerHTML = `
           <button id="next" type="button" aria-label="Next page">→</button>
         </div>
       </div>
+      <section class="brainbook-reflection" id="reflection" aria-labelledby="reflection-title">
+        <h2 id="reflection-title">BrainBook Reflection Exercise</h2>
+        <ol>
+          ${brainbookReflection.map(([question, answer]) => `<li><h3>${escape(question)}</h3><p>${escape(answer)}</p></li>`).join('')}
+        </ol>
+      </section>
     </div>
   </section>
   <section id="about" class="container section about">

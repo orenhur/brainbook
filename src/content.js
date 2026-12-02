@@ -67,3 +67,15 @@ export const reflections = {
   collaboration: 'Bound By Hope and Pop For A Cause show how a shared goal takes different forms. One centers on a fundraising target, while the other requires people across chapters to coordinate their work.',
   communication: 'The work at Rise Hybrid Private Academy and Instant ZiNG spans graphics, video, and product conversations. Each format changes what the audience can take in and how a message can move them to act.',
 };
+
+export const brainbookReflection = [
+  ['Reflect on your BrainBook.', 'The BrainBook I made demonstrates my entrepreneurial nature and the way I go about creating through brainstorming, visualization, and problem-solving. All along the way during this course, I have realized that I am an entrepreneur at heart and was confirmed by my HBDI test result. Activities such as the 30 Circles test and the SCAMPER activity inspired me to be more creative.'],
+  ['How would you redesign your BrainBook?', 'I would make it smaller and more portable and use a hardcover, better binding, and more thick pages. It should also include lined pages as well as blank pages depending on the activities. In addition, the cover will include a few modifications.'],
+  ['What worked well?', 'Incorporating drawings, charts, coloring, and reflections worked very well. The most important tool was the Career Decision Matrix.'],
+  ['What would you improve?', 'I would improve my handwriting, organization skills, and better use of the space. In addition, there should be some personal reflections in it.'],
+  ['What are you most proud of?', "What I'm most proud of is my career decision matrix that allowed me to consider different careers in the light of my strengths and interests and according to my life goals."],
+  ['What journal entry was your favorite?', 'My favorite journal entry is the entry related to the automated haircut machine. Using SCAMPER, I managed to come up with an innovation that will solve my problem.'],
+  ['What journal entry would you have added?', 'If I had to add another entry, it would have been related to my experience at the Startup Weekend – the brainstorming and feedback process, and further developing our idea.'],
+  ['What would you continue, change, or expand?', 'I would continue using visual brainstorming techniques and solving problems creatively. At the same time, I would like to use my Brainbook and transform it into an entrepreneurial journal for the recording of daily issues and ideas.'],
+  ['How has this assignment influenced your broader creative or academic practice?', "I've learned the significance of collaboration, rapid prototyping, and user-centered design. I've realized that being creative is a skill that could be used in entrepreneurship, education, and even everyday life."],
+];
